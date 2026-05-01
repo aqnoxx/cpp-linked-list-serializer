@@ -1,0 +1,16 @@
+;0
+ ;2
+Привет, мир!;-1
+data;with;semicolons;10
+🌍🇷🇺🔥;-1
+   spaces   ;1
+"double quotes";12
+back\slash/forward;-1
+12345;7
+self_loop;9
+café_naïve_résumé;4
+null_rand_case;-1
+points_to_first;0
+points_to_prev;12
+special_@#$%^&*()_chars;0
+long_data_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;-1
