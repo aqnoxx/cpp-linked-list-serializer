@@ -24,8 +24,8 @@ public:
     static void destroyListNode(ListNode* head);
 private:
     //Бинарный IO
-    static void writeUint64(std::ostream& os, uint64_t value);
-    static void writeInt64(std::ostream& os, int64_t value);
+    static void writeUint32(std::ostream& os, uint32_t value);
+    static void writeInt32(std::ostream& os, int32_t value);
     static void writeString(std::ostream& os, const std::string& str);
 };
 

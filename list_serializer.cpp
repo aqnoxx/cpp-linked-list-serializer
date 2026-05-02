@@ -66,21 +66,21 @@ bool ListSerializer::serializeToFile(ListNode* head, const std::string& filename
         nodes.push_back(curr);
     }
 
-    writeUint64(out, static_cast<uint64_t>(nodes.size()));
+    writeUint32(out, static_cast<uint32_t>(nodes.size()));
 
     std::vector<ListNode*> ordered = nodes;
 
     for (size_t i = 0; i < nodes.size(); ++i) {
         writeString(out, nodes[i]->data);
 
-        int64_t randIndex = -1;
+        int32_t randIndex = -1;
         if (nodes[i]->rand != nullptr) {
             auto it = std::find(ordered.begin(), ordered.end(), nodes[i]->rand);
             if (it != ordered.end()) {
-                randIndex = static_cast<int64_t>(std::distance(ordered.begin(), it));
+                randIndex = static_cast<int32_t>(std::distance(ordered.begin(), it));
             }
         }
-        writeInt64(out, randIndex);
+        writeInt32(out, randIndex);
     }
 
     return out.good();
@@ -95,18 +95,18 @@ void ListSerializer::destroyListNode(ListNode* head) {
 }
 
 //Бинарный IO
-void ListSerializer::writeUint64(std::ostream& os, uint64_t value) {
+void ListSerializer::writeUint32(std::ostream& os, uint32_t value) {
     os.write(reinterpret_cast<const char*>(&value), sizeof(value));
-    if (!os.good()) throw std::runtime_error("Failed to write uint64");
+    if (!os.good()) throw std::runtime_error("Failed to write uint32");
 }
 
-void ListSerializer::writeInt64(std::ostream& os, int64_t value) {
+void ListSerializer::writeInt32(std::ostream& os, int32_t value) {
     os.write(reinterpret_cast<const char*>(&value), sizeof(value));
-    if (!os.good()) throw std::runtime_error("Failed to write int64");
+    if (!os.good()) throw std::runtime_error("Failed to write int32");
 }
 
 void ListSerializer::writeString(std::ostream& os, const std::string& str) {
-    writeUint64(os, static_cast<uint64_t>(str.size()));
+    writeUint32(os, static_cast<uint32_t>(str.size()));
     if (!str.empty()) {
         os.write(str.data(), static_cast<std::streamsize>(str.size()));
         if (!os.good()) throw std::runtime_error("Failed to write string data");
